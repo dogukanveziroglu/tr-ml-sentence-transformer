@@ -1,0 +1,50 @@
+project:
+  seed: 42
+  device: "cuda"
+
+data:
+  ml_en_raw_dir: "data/ml_en_raw"
+  tr_ml_raw_dir: "data/tr_ml_raw"
+  tr_general_dir: "data/tr_general"
+  ml_paraphrase_jsonl: "data/ml_paraphrase_dataset_45k_tr.jsonl"
+  combined_tr_ml_dir: "data/tr_combined_60k"
+  final_merged_dir: "data/final_tr_ml_merged"
+  tr_ml_local_dir: "data/tr_ml_local"
+
+arxiv:
+  categories: ["cs.LG", "stat.ML", "cs.AI", "cs.CV", "eess.SY"]
+  n_target: 40000
+  batch: 2000
+  sleep_sec: 1
+
+translation:
+  model_id: "Helsinki-NLP/opus-mt-tc-big-en-tr"
+  batch_size: 16
+  shard_size: 10000
+  max_length: 512
+
+local_generation:
+  model_id: "mistralai/Mixtral-8x7B-Instruct-v0.1"
+  n_papers: 20000
+  questions_per_abstract: 2
+  batch_generation: 4
+  arxiv_batch: 100
+  sleep_sec: 3
+  max_new_tokens: 60
+  do_sample: false
+
+training:
+  base_model: "BAAI/bge-m3"
+  output_dir: "models/bge-m3-ml-specialized"
+  batch_size: 64
+  epochs: 1
+  warmup_ratio: 0.1
+  stage2:
+    input_dir: "models/bge-m3-ml-specialized"
+    output_dir: "models/bge-m3-stage2"
+    batch_size: 32
+    epochs: 3
+    lr: 1.0e-5
+
+eval:
+  qdrant_collection: "YOUR_QDRANT_COLLECTION"
