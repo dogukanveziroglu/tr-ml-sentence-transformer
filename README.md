@@ -43,7 +43,7 @@ source .venv/bin/activate
 ```
 2. Bağımlılıkları yükleyin:
 ```bash
-pip install torch sentence-transformers transformers datasets accelerate bitsandbytes tqdm pyyaml feedparser requests scikit-learn
+pip install -r requirements.txt
 ```
 
 ## Kullanım  
